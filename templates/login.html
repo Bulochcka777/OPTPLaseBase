@@ -1,0 +1,48 @@
+{% extends "template.html" %}
+
+{% block title %}Вход в систему{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto;">
+    <h2 class="text-center">🔑 Вход в систему</h2>
+    
+    <form method="post">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            <label class="form-label">{{ form.username.label }}</label>
+            {{ form.username(class="form-control", placeholder="Введите имя пользователя") }}
+            {% if form.username.errors %}
+            <div class="alert alert-danger mt-1">
+                {% for error in form.username.errors %}
+                <small>{{ error }}</small>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">{{ form.password.label }}</label>
+            {{ form.password(class="form-control", placeholder="Введите пароль") }}
+            {% if form.password.errors %}
+            <div class="alert alert-danger mt-1">
+                {% for error in form.password.errors %}
+                <small>{{ error }}</small>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group mt-3">
+            <button type="submit" class="btn btn-primary btn-full">
+                <span>🚪</span> Войти
+            </button>
+        </div>
+        
+        <div class="text-center mt-3">
+            <p>Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрируйтесь</a></p>
+            <p><a href="{{ url_for('index') }}">← Вернуться на главную</a></p>
+        </div>
+    </form>
+</div>
+{% endblock %}

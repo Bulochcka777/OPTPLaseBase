@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Оптимизация размещения грузов{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forest-theme.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Декоративные элементы -->
+    <div class="leaf-decoration leaf-1">🍃</div>
+    <div class="leaf-decoration leaf-2">🌿</div>
+    <div class="leaf-decoration leaf-3">🍂</div>
+    
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">🌲</div>
+                <div class="logo-text">
+                    ГрузОптима
+                    <span class="logo-subtext">Оптимизация размещения грузов</span>
+                </div>
+            </a>
+            
+            <div class="nav-links">
+                <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                    📊 Дашборд
+                </a>
+                <a href="/analytics" class="nav-link {% if request.path == '/analytics' %}active{% endif %}">
+                    📈 Аналитика
+                </a>
+                <a href="/warehouse" class="nav-link {% if request.path == '/warehouse' %}active{% endif %}">
+                    🏢 Склад
+                </a>
+                <a href="/optimization" class="nav-link {% if request.path == '/optimization' %}active{% endif %}">
+                    ⚡ Оптимизация
+                </a>
+                <a href="/reports" class="nav-link {% if request.path == '/reports' %}active{% endif %}">
+                    📋 Отчеты
+                </a>
+                <a href="/settings" class="nav-link {% if request.path == '/settings' %}active{% endif %}">
+                    ⚙️ Настройки
+                </a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Основной контент -->
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ГрузОптима</h4>
+                <p>Система оптимизации размещения грузов на складе с использованием AI</p>
+                <div class="mt-2">
+                    <a href="#" class="btn btn-sm">📞 Контакты</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Быстрые ссылки</h4>
+                <ul class="footer-links">
+                    <li><a href="/">🏠 Главная</a></li>
+                    <li><a href="/analytics">📈 Аналитика</a></li>
+                    <li><a href="/warehouse">🏢 Управление складом</a></li>
+                    <li><a href="/reports">📊 Отчеты</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Ресурсы</h4>
+                <ul class="footer-links">
+                    <li><a href="/docs">📚 Документация</a></li>
+                    <li><a href="/api">🔧 API</a></li>
+                    <li><a href="/support">🛟 Поддержка</a></li>
+                    <li><a href="/blog">✏️ Блог</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <ul class="footer-links">
+                    <li>📧 info@gruzoptima.ru</li>
+                    <li>📞 +7 (XXX) XXX-XX-XX</li>
+                    <li>📍 Москва, ул. Складская, 123</li>
+                    <li>🕒 Пн-Пт 9:00-18:00</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 ГрузОптима. Все права защищены. | 🌳 Заботимся о вашей логистике</p>
+        </div>
+    </footer>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

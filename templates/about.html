@@ -1,0 +1,70 @@
+{% extends "template.html" %}
+
+{% block title %}О программе{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="text-center">ℹ️ О программе</h1>
+    
+    <div class="text-center mb-4">
+        <div style="font-size: 4rem; margin-bottom: 15px;">🌲</div>
+        <h2>Веб-приложение для оптимизации процесса размещения грузов</h2>
+        <p class="lead">Учебный проект по лабораторной работе</p>
+    </div>
+
+    <div class="grid grid-2 mt-4">
+        <div class="card">
+            <h3>🎯 Основные функции:</h3>
+            <ul class="footer-links">
+                <li>✅ Аутентификация и авторизация пользователей</li>
+                <li>✅ Анализ размещения грузов на складе</li>
+                <li>✅ Визуализация эффективности использования площадей</li>
+                <li>✅ Рекомендации по оптимизации размещения</li>
+                <li>✅ Сравнение моделей машинного обучения</li>
+                <li>✅ Генерация отчетов</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h3>🛠️ Используемые технологии:</h3>
+            <ul class="footer-links">
+                <li><strong>Python 3</strong> - основной язык программирования</li>
+                <li><strong>Flask</strong> - веб-фреймворк</li>
+                <li><strong>SQLAlchemy</strong> - работа с базой данных</li>
+                <li><strong>scikit-learn</strong> - машинное обучение</li>
+                <li><strong>Pandas</strong> - анализ данных</li>
+                <li><strong>HTML/CSS/JS</strong> - фронтенд</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <h3>👨‍💻 Информация о разработчике:</h3>
+        <div class="flex align-center gap-3">
+            <div style="font-size: 3rem;">👤</div>
+            <div>
+                <h4>Сатюков Иван</h4>
+                <p>Студент, разработчик учебного проекта</p>
+                <p><strong>Тема:</strong> Оптимизация размещения грузов в Терминально-Логическом Центре</p>
+                <p><strong>Год:</strong> 2025</p>
+                <p><strong>Дисциплина:</strong> Лабораторная работа по веб-программированию</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">
+            <span>🏠</span> Вернуться на главную
+        </a>
+        {% if session.get('user_id') %}
+        <a href="{{ url_for('analytics') }}" class="btn btn-success">
+            <span>📊</span> Перейти к аналитике
+        </a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-secondary">
+            <span>🔑</span> Войти для доступа к аналитике
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
